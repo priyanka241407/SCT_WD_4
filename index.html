@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>🌸 Stylish To-Do App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🌸 To-Do App</h1>
+      <p class="muted">Organize tasks with reminders, themes & progress tracking.</p>
+      <button id="themeToggle" class="ghost">🌗 Toggle Theme</button>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="progress-bar glass">
+      <div id="progressFill"></div>
+      <span id="progressText">0% Completed</span>
+    </div>
+
+    <!-- Task Form -->
+    <section class="controls glass">
+      <form id="task-form">
+        <input type="hidden" id="editingId" />
+        <div class="row">
+          <input id="title" placeholder="✍ Task title" required />
+          <input id="date" type="date" />
+          <input id="time" type="time" />
+        </div>
+        <div class="row">
+          <select id="category">
+            <option value="Work">💼 Work</option>
+            <option value="Personal">🏡 Personal</option>
+            <option value="Study">📚 Study</option>
+            <option value="Other">✨ Other</option>
+          </select>
+          <select id="priority">
+            <option value="High">🔴 High</option>
+            <option value="Medium" selected>🟡 Medium</option>
+            <option value="Low">🟢 Low</option>
+          </select>
+        </div>
+        <textarea id="description" rows="2" placeholder="📝 Description (optional)"></textarea>
+        <div class="row actions">
+          <button type="submit" id="submitBtn">➕ Add Task</button>
+          <button type="button" id="cancelEdit" class="ghost" hidden>✖ Cancel</button>
+        </div>
+      </form>
+
+      <!-- Utilities -->
+      <div class="row utilities">
+        <input id="search" placeholder="🔍 Search tasks..." />
+        <select id="sort">
+          <option value="newest">📅 Newest</option>
+          <option value="oldest">⏳ Oldest</option>
+          <option value="duedate">⏰ Due Date</option>
+        </select>
+        <button id="exportBtn" class="ghost">⬇ Export</button>
+        <input type="file" id="importFile" hidden />
+        <button id="importBtn" class="ghost">⬆ Import</button>
+        <button id="clearAll" class="ghost">🗑 Clear All</button>
+      </div>
+
+      <!-- Task Counter -->
+      <div class="task-counter">
+        <span id="totalCount">0</span> Total | 
+        <span id="completedCount">0</span> Completed | 
+        <span id="pendingCount">0</span> Pending
+      </div>
+    </section>
+
+    <!-- Task List -->
+    <section>
+      <ul id="task-list" class="task-list"></ul>
+    </section>
+
+    <footer class="muted">🌟 Open Source To-Do App Project.</footer>
+  </main>
+  <canvas id="confetti"></canvas>
+  <script src="script.js"></script>
+</body>
+</html>
